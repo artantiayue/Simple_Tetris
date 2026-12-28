@@ -10,7 +10,6 @@ bool isEmptyStack(const StackAksi &S) {
 }
 
 void pushAksi(StackAksi &S, InfoAksi x) {
-    // Jika sudah mencapai batas 4 aksi, buang elemen paling bawah stack
     if (S.count >= MAX_UNDO) {
         adrStack prev = NULL;
         adrStack curr = S.top;
@@ -71,7 +70,6 @@ void undoAksiTerakhir(StackAksi &S, GameState &gs) {
     InfoAksi a;
     popAksi(S, a);
 
-    // Validasi keamanan posisi sebelum mengembalikan balok
     if (!cekTabrakan(gs, a.bentukBefore, a.posXBefore, a.posYBefore)) {
         gs.aktif.posX = a.posXBefore;
         gs.aktif.posY = a.posYBefore;
